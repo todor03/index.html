@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Für Nicol ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: linear-gradient(to right, #ff758c, #ff7eb3);
+  overflow: hidden;
+}
+
+h1 {
+  margin-top: 80px;
+  font-size: 26px;
+  color: white;
+}
+
+h2 {
+  color: white;
+  font-weight: normal;
+}
+
+.buttons {
+  margin-top: 40px;
+}
+
+button {
+  padding: 15px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  margin: 10px;
+  transition: 0.3s;
+}
+
+#yes {
+  background-color: #ff2e63;
+  color: white;
+}
+
+#mhm {
+  background-color: white;
+}
+
+#ahm {
+  background-color: #ffe6f0;
+}
+
+#message {
+  margin-top: 40px;
+  font-size: 22px;
+  color: white;
+  display: none;
+}
+
+#surprise {
+  display: none;
+  margin-top: 30px;
+  font-size: 24px;
+  color: white;
+  animation: fadeIn 2s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+/* Herzen */
+.heart {
+  position: absolute;
+  color: white;
+  font-size: 20px;
+  animation: float 5s linear infinite;
+}
+
+@keyframes float {
+  0% {transform: translateY(0); opacity:1;}
+  100% {transform: translateY(-800px); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<h2>Für die wunderschöne Nicol 💕</h2>
+<h1>Nicol, willst du meine Valentine sein? 💘</h1>
+
+<div class="buttons">
+  <button id="yes" onclick="yesClicked()">Ja 💖</button>
+  <button id="mhm" onclick="growYes()">Nein 🤔</button>
+ 
+</div>
+
+<div id="message">Du hast mich zum glücklichsten Mann gemacht ❤️</div>
+
+<div id="surprise">
+  💍 Überraschung! 💍<br><br>
+  Ich verspreche dir:  
+  Mehr Lachen 🤍  
+  Mehr Erinnerungen ✨  
+  Mehr Liebe ❤️  
+  Und ganz viele Momente nur für uns 💑  
+</div>
+
+<script>
+let size = 18;
+
+function yesClicked() {
+  document.getElementById("message").style.display = "block";
+  
+  setTimeout(() => {
+    document.getElementById("surprise").style.display = "block";
+  }, 2000);
+}
+
+function growYes() {
+  size += 10;
+  const yesBtn = document.getElementById("yes");
+  yesBtn.style.fontSize = size + "px";
+  yesBtn.style.padding = size + "px";
+}
+
+// Herzen Animation
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 10 + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 5000);
+}, 300);
+</script>
+
+</body>
+</html>
